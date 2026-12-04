@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Information - CSS Selectors</title>
+    <style>
+        /* 1. Universal selector */
+        * { box-sizing: border-box; }
+
+        /* 2. Element selector */
+        p { color: #333; font-family: Arial, sans-serif; line-height: 1.5; }
+
+        /* 3. ID selector */
+        #main-heading { color: darkblue; text-align: center; }
+
+        /* 4. Class selector */
+        .course-card {
+            background-color: #eef5ff;
+            border: 1px solid #9bbce5;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        /* 5. Grouping selector */
+        h1, h2 { font-family: Georgia, serif; }
+
+        /* 6. Descendant selector */
+        div p { color: #24527a; }
+
+        /* 7. Child selector */
+        div > p { border-left: 3px solid steelblue; padding-left: 8px; }
+
+        /* 8. Adjacent sibling selector */
+        h2 + p { font-weight: bold; }
+
+        /* 9. General sibling selector */
+        h2 ~ p { letter-spacing: 0.3px; }
+
+        /* 10. Attribute selector */
+        input[type="text"] {
+            background-color: #fffbe6;
+            border: 2px solid orange;
+            padding: 7px;
+        }
+
+        /* 11. Pseudo-class selectors */
+        a:hover { color: red; }
+        input:focus { outline: 2px solid royalblue; }
+        li:first-child { color: green; font-weight: bold; }
+        li:last-child { color: darkred; }
+        li:nth-child(2) { background-color: #fff0cc; }
+        button:hover { background-color: darkblue; color: white; }
+
+        /* 12. Pseudo-elements */
+        .description::first-letter {
+            color: crimson;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .description::first-line { font-weight: bold; }
+        .course-card::before {
+            content: "Course: ";
+            color: darkgreen;
+            font-weight: bold;
+        }
+        .course-card::after {
+            content: " | Details";
+            color: gray;
+            font-style: italic;
+        }
+
+        form { background-color: #f3f3f3; padding: 15px; margin-top: 15px; }
+        label { display: inline-block; margin-top: 10px; }
+        button { padding: 8px 14px; margin-top: 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1 id="main-heading">Course Information</h1>
+
+    <h2>About Our Courses</h2>
+    <p class="description">
+        Explore our learning programs and build useful technical skills.
+        Each course includes lessons and practical activities.
+    </p>
+
+    <div>
+        <p>This paragraph is inside a div and demonstrates descendant and child selectors.</p>
+        <section>
+            <p>This paragraph is nested inside a section. It matches the descendant selector, but not the child selector.</p>
+        </section>
+    </div>
+
+    <h2>Available Courses</h2>
+    <p>The following courses are available for students.</p>
+
+    <div class="course-card">HTML and CSS - Learn to create webpages.</div>
+    <div class="course-card">Python Programming - Learn programming fundamentals.</div>
+    <div class="course-card">Database Management - Learn to organize data.</div>
+
+    <h2>Course List</h2>
+    <ul>
+        <li>Web Development</li>
+        <li>Python Programming</li>
+        <li>Database Management</li>
+    </ul>
+
+    <h2>Student Details and Registration</h2>
+    <form>
+        <label for="student-name">Student Name:</label><br>
+        <input type="text" id="student-name" name="student-name" placeholder="Enter your name"><br>
+
+        <label for="student-email">Email:</label><br>
+        <input type="email" id="student-email" name="student-email" placeholder="Enter your email"><br>
+
+        <label for="course">Choose a course:</label><br>
+        <select id="course" name="course">
+            <option>Web Development</option>
+            <option>Python Programming</option>
+            <option>Database Management</option>
+        </select><br>
+
+        <button type="submit">Register</button>
+        <button type="reset">Clear</button>
+    </form>
+
+    <h2>Useful Link</h2>
+    <p>Visit <a href="https://www.w3schools.com/" target="_blank">W3Schools</a>
+       to learn more about HTML and CSS.</p>
+</body>
+</html>
