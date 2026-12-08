@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            padding: 35px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #243b5a;
+        }
+
+        h2 {
+            color: #365b85;
+        }
+
+        button {
+            padding: 12px 30px;
+            background-color: #243b5a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #365b85;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Welcome to Home Page!</h1>
+
+        <h2 id="userName"></h2>
+
+        <p>You have successfully logged in.</p>
+
+        <button onclick="logout()">Logout</button>
+
+    </div>
+
+    <script>
+
+        // Get logged-in user's email
+        const loggedInEmail = sessionStorage.getItem("loggedInUser");
+
+        // Check whether user is logged in
+        if (!loggedInEmail) {
+
+            window.location.href = "login.html";
+
+        }
+
+        else {
+
+            // Get registered users
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+
+            // Find logged-in user
+            const user = users.find(function(user) {
+                return user.email === loggedInEmail;
+            });
+
+            if (!user) {
+
+                sessionStorage.removeItem("loggedInUser");
+                window.location.href = "login.html";
+
+            }
+
+            else {
+
+                // Display user's name
+                document.getElementById("userName").textContent =
+                    "Hello, " + user.name;
+
+            }
+
+        }
+
+        // Logout function
+        function logout() {
+
+            // Remove login session
+            sessionStorage.removeItem("loggedInUser");
+
+            // Redirect to login page
+            window.location.href = "login.html";
+
+        }
+
+    </script>
+
+</body>
+</html>

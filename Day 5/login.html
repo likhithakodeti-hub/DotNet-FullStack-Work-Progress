@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #243b5a;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #243b5a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #365b85;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        #message {
+            font-weight: bold;
+        }
+
+        a {
+            color: #243b5a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>User Login</h2>
+
+        <form id="loginForm">
+
+            <input type="email" id="email"
+                placeholder="Email Address">
+
+            <input type="password" id="password"
+                placeholder="Password">
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p>
+            Don't have an account?
+            <a href="register.html">Register here</a>
+        </p>
+
+    </div>
+
+    <script>
+
+        // Get login form
+        const loginForm = document.getElementById("loginForm");
+
+        // Handle login
+        loginForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            // Get entered values
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+
+            const message = document.getElementById("message");
+
+            // Check empty fields
+            if (email === "" || password === "") {
+
+                message.style.color = "red";
+                message.textContent = "Please fill all fields.";
+
+            }
+
+            else {
+
+                // Get registered users
+                const users = JSON.parse(localStorage.getItem("users")) || [];
+
+                // Find user by email
+                const user = users.find(function(user) {
+                    return user.email === email;
+                });
+
+                // Check user registration
+                if (!user) {
+
+                    message.style.color = "red";
+                    message.textContent =
+                        "User not registered. Please register.";
+
+                }
+
+                // Check password
+                else if (user.password !== password) {
+
+                    message.style.color = "red";
+                    message.textContent =
+                        "Invalid password. Please try again.";
+
+                }
+
+                else {
+
+                    message.style.color = "green";
+                    message.textContent =
+                        "Successfully logged in!";
+
+                    // Save logged-in user's email
+                    sessionStorage.setItem("loggedInUser", user.email);
+
+                    // Redirect to homepage
+                    window.location.href = "home.html";
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

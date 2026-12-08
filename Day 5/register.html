@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #243b5a;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #243b5a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #365b85;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        #message {
+            font-weight: bold;
+        }
+
+        a {
+            color: #243b5a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>User Registration</h2>
+
+        <form id="registerForm">
+
+            <input type="text" id="name"
+                placeholder="Full Name">
+
+            <input type="email" id="email"
+                placeholder="Email Address">
+
+            <input type="password" id="password"
+                placeholder="Password">
+
+            <input type="password" id="confirmPassword"
+                placeholder="Confirm Password">
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p>
+            Already have an account?
+            <a href="login.html">Login here</a>
+        </p>
+
+    </div>
+
+    <script>
+
+        // Get registration form
+        const registerForm = document.getElementById("registerForm");
+
+        // Handle registration
+        registerForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            // Get input values
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            const message = document.getElementById("message");
+
+            // Check empty fields
+            if (name === "" || email === "" ||
+                password === "" || confirmPassword === "") {
+
+                message.style.color = "red";
+                message.textContent = "Please fill all fields.";
+
+            }
+
+            // Check password match
+            else if (password !== confirmPassword) {
+
+                message.style.color = "red";
+                message.textContent = "Passwords do not match.";
+
+            }
+
+            else {
+
+                // Get existing users from localStorage
+                let users = JSON.parse(localStorage.getItem("users")) || [];
+
+                // Check whether email already exists
+                const existingUser = users.find(function(user) {
+                    return user.email === email;
+                });
+
+                if (existingUser) {
+
+                    message.style.color = "red";
+                    message.textContent =
+                        "User already registered. Please login.";
+
+                }
+
+                else {
+
+                    // Create new user object
+                    const newUser = {
+                        name: name,
+                        email: email,
+                        password: password
+                    };
+
+                    // Add user to array
+                    users.push(newUser);
+
+                    // Save users in localStorage
+                    localStorage.setItem("users", JSON.stringify(users));
+
+                    message.style.color = "green";
+                    message.textContent =
+                        "Registration successful! Please login.";
+
+                    // Clear form
+                    registerForm.reset();
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
