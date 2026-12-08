@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 4 - JavaScript Arrays</title>
+</head>
+<body>
+
+    <h2> JavaScript Non-Primitive Data Types</h2>
+
+    <script>
+        let arr1 = [10, 20, 30, 40, 50];
+
+        console.log("Array Literal:", arr1);
+        console.log("First Element:", arr1[0]);
+        console.log("Second Element:", arr1[1]);
+
+
+        let arr2 = new Array(10, 20, 30, 40, 50);
+
+        console.log("Array Constructor:", arr2);
+        console.log("First Element:", arr2[0]);
+
+        let arr = [10, 20, 30, 40, 50];
+
+        // 1. push() - Adds element at the end
+        arr.push(60);
+        console.log("Push:", arr);
+
+        // 2. pop() - Removes last element
+        arr.pop();
+        console.log("Pop:", arr);
+
+        // 3. unshift() - Adds element at the beginning
+        arr.unshift(5);
+        console.log("Unshift:", arr);
+
+        // 4. shift() - Removes first element
+        arr.shift();
+        console.log("Shift:", arr);
+
+        // 5. length - Returns array length
+        console.log("Length:", arr.length);
+
+        // 6. slice() - Extracts a portion of an array
+        let result1 = arr.slice(1, 3);
+        console.log("Slice:", result1);
+        console.log("Original Array:", arr);
+
+        // 7. splice() - Adds or removes elements
+        arr.splice(1, 2);
+        console.log("Splice:", arr);
+
+
+        // 1. == Loose Equality
+        console.log("Loose Equality:", 10 == "10");
+
+        // 2. === Strict Equality
+        console.log("Strict Equality:", 10 === "10");
+
+
+    </script>
+
+</body>
+</html>
