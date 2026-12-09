@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243447;
+            margin-bottom: 30px;
+        }
+
+        #productList {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .product img {
+            width: 180px;
+            height: 160px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .product h3 {
+            color: #243447;
+            min-height: 40px;
+        }
+
+        .product p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .product .price {
+            color: #16834a;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .product .rating {
+            color: #d18a00;
+            font-weight: bold;
+        }
+
+        .product .stock {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .product .category {
+            background-color: #e7edff;
+            color: #304c9b;
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 15px;
+        }
+
+        #message {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+        }
+
+        @media (max-width: 800px) {
+            #productList {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            #productList {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Our Product Gallery</h1>
+
+    <p id="message">Loading products...</p>
+
+    <div id="productList"></div>
+
+    <script>
+
+        fetch("https://dummyjson.com/products")
+
+        .then((res) => {
+            return res.json();
+        })
+
+        .then((result) => {
+
+            let productDetails = result.products;
+
+            let productList = document.getElementById("productList");
+            let message = document.getElementById("message");
+
+            message.innerText = "";
+
+            productDetails.forEach((item) => {
+
+                // Creating product card
+                let box = document.createElement("div");
+                box.className = "product";
+
+                // Product image
+                let photo = document.createElement("img");
+                photo.src = item.thumbnail;
+                photo.alt = item.title;
+
+                // Product name
+                let name = document.createElement("h3");
+                name.innerText = item.title;
+
+                // Product price
+                let cost = document.createElement("p");
+                cost.className = "price";
+                cost.innerText = "$" + item.price;
+
+                // Product rating
+                let review = document.createElement("p");
+                review.className = "rating";
+                review.innerText = "Rating: " + item.rating + " / 5";
+
+                // Product category
+                let type = document.createElement("p");
+                type.className = "category";
+                type.innerText = item.category;
+
+                // Product brand
+                let brand = document.createElement("p");
+                brand.innerText = "Brand: " + (item.brand || "Not Available");
+
+                // Product stock
+                let availability = document.createElement("p");
+                availability.className = "stock";
+
+                if (item.stock > 0) {
+                    availability.innerText = "Available: " + item.stock;
+                } else {
+                    availability.innerText = "Out of Stock";
+                }
+
+                // Adding elements to product card
+                box.appendChild(photo);
+                box.appendChild(name);
+                box.appendChild(cost);
+                box.appendChild(review);
+                box.appendChild(type);
+                box.appendChild(brand);
+                box.appendChild(availability);
+
+                // Adding card to webpage
+                productList.appendChild(box);
+
+            });
+
+        })
+
+        .catch((err) => {
+
+            document.getElementById("message").innerText =
+                "Unable to load products. Please try again.";
+
+            console.log("Error occurred:", err);
+
+        });
+
+    </script>
+
+</body>
+</html>
+```
