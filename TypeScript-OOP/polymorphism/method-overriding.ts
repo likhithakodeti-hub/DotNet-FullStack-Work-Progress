@@ -1,0 +1,31 @@
+// METHOD OVERRIDING - RUNTIME POLYMORPHISM
+// A child class provides its own implementation of a parent class method.
+
+class Animal {
+    sound(): void {
+        console.log("Animal makes a sound.");
+    }
+}
+
+class Dog extends Animal {
+    override sound(): void {
+        console.log("Dog barks.");
+    }
+}
+
+class Cat extends Animal {
+    override sound(): void {
+        console.log("Cat meows.");
+    }
+}
+
+// Parent-class references hold child-class objects.
+// The method that runs is selected at runtime based on the actual object.
+const animals: Animal[] = [new Animal(), new Dog(), new Cat()];
+
+console.log("--- Method Overriding (Runtime Polymorphism) ---");
+for (const animal of animals) {
+    animal.sound();
+}
+
+export {};

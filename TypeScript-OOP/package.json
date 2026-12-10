@@ -1,0 +1,17 @@
+{
+  "name": "typescript-oop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "single": "node dist/inheritance/single.js",
+    "multilevel": "node dist/inheritance/multilevel.js",
+    "hierarchical": "node dist/inheritance/hierarchical.js",
+    "multiple": "node dist/inheritance/multiple.js",
+    "hybrid": "node dist/inheritance/hybrid.js",
+    "polymorphism": "node dist/polymorphism/method-overriding.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
