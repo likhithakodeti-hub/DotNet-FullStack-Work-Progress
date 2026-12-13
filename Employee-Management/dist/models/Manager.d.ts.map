@@ -1,0 +1,1 @@
+{"version":3,"file":"Manager.d.ts","sourceRoot":"","sources":["../../src/models/Manager.ts"],"names":[],"mappings":"AACA,OAAO,QAAQ,EAAE,EACb,KAAK,aAAa,EACrB,MAAM,eAAe,CAAC;AAGvB,qBAAa,OAAQ,SAAQ,QAAQ;IAEjC,QAAQ,EAAE,MAAM,CAAC;IAEjB,YACI,IAAI,EAAE,aAAa,EACnB,QAAQ,EAAE,MAAM,EAMnB;IAED,kBAAkB,IAAI,IAAI,CAIzB;CACJ;eAGc,OAAO"}
