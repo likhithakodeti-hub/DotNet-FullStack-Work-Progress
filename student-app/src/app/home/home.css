@@ -1,0 +1,16 @@
+
+.home {
+  padding: 40px;
+  text-align: center;
+  min-height: 250px;
+}
+
+h1 {
+  color: #183b65;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+    
