@@ -1,0 +1,36 @@
+
+.students-page {
+  text-align: center;
+  padding: 20px;
+}
+
+.students-page h1 {
+  color: #183153;
+  margin-bottom: 25px;
+}
+
+.department-filter {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.department-filter a {
+  background-color: #183153;
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+}
+
+.department-filter a:hover {
+  background-color: #28558a;
+}
+
+.student-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}

@@ -1,0 +1,16 @@
+
+<div class="student-card">
+
+  <img [src]="student.image" [alt]="student.name">
+
+  <h2>{{ student.name }}</h2>
+
+  <p><strong>Roll Number:</strong> {{ student.rollNumber }}</p>
+
+  <p><strong>Department:</strong> {{ student.department }}</p>
+
+  <button [routerLink]="['/students', student.id]">
+    View Details
+  </button>
+
+</div>

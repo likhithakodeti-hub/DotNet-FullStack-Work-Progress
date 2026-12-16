@@ -1,0 +1,32 @@
+
+.details-container {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}
+
+.details-card {
+  width: 350px;
+  background-color: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.details-card img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.details-card h1 {
+  color: #183153;
+}
+
+.details-card p {
+  text-align: left;
+  color: #555;
+  margin: 15px 0;
+}

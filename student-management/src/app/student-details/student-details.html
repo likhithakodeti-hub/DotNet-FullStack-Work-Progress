@@ -1,0 +1,26 @@
+
+<div class="details-container">
+
+  @if (student) {
+    <div class="details-card">
+
+      <img [src]="student.image" [alt]="student.name">
+
+      <h1>{{ student.name }}</h1>
+
+      <p><strong>Student ID:</strong> {{ student.id }}</p>
+
+      <p><strong>Roll Number:</strong> {{ student.rollNumber }}</p>
+
+      <p><strong>Department:</strong> {{ student.department }}</p>
+
+      <p><strong>Email:</strong> {{ student.email }}</p>
+
+      <p><strong>Year:</strong> {{ student.year }}</p>
+
+    </div>
+  } @else {
+    <h2>Student not found!</h2>
+  }
+
+</div>
