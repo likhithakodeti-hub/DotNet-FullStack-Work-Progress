@@ -1,0 +1,22 @@
+
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+body {
+  margin: 0;
+  background-color: #f5f6fa;
+  font-family: Arial, sans-serif;
+}
+
+.movie-section {
+  min-height: 75vh;
+}
+
+.movie-poster {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.trending-border {
+  border: 3px solid #ffc107 !important;
+}

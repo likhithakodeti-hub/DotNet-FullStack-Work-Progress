@@ -1,0 +1,14 @@
+
+.movie-section {
+  min-height: 75vh;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+}

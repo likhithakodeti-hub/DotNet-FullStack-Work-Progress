@@ -1,0 +1,173 @@
+
+<div class="card h-100 shadow-sm"
+     appMovieHighlight
+     [appTrendingMovie]="movie.rating">
+
+  <!-- Movie Poster -->
+  <img
+    [src]="movie.poster"
+    class="card-img-top movie-poster"
+    [alt]="movie.name">
+
+  <div class="card-body">
+
+    <!-- Movie Name -->
+    <h5 class="card-title fw-bold">
+      {{ movie.name | uppercase }}
+    </h5>
+
+    <!-- Movie Status -->
+    <span class="badge"
+          [ngClass]="getBadgeClass()">
+      {{ movie.status }}
+    </span>
+
+    <!-- ngSwitch -->
+    <div [ngSwitch]="movie.status" class="mt-2">
+
+      <p *ngSwitchCase="'Now Showing'"
+         class="text-success fw-bold">
+        Book Your Tickets
+      </p>
+
+      <p *ngSwitchCase="'Coming Soon'"
+         class="text-warning fw-bold">
+        Releasing Soon
+      </p>
+
+      <p *ngSwitchCase="'Housefull'"
+         class="text-danger fw-bold">
+        Tickets Unavailable
+      </p>
+
+    </div>
+
+    <p class="mb-1">
+      <strong>Language:</strong>
+      {{ movie.language | lowercase }}
+    </p>
+
+    <p class="mb-1">
+      <strong>Genre:</strong>
+      {{ movie.genre | titlecase }}
+    </p>
+
+    <p class="mb-1">
+      <strong>Release Date:</strong>
+      {{ movie.releaseDate | date:'dd-MM-yyyy' }}
+    </p>
+
+    <p class="mb-1">
+      <strong>Duration:</strong>
+      {{ movie.duration }} minutes
+    </p>
+
+    <p class="mb-1">
+      <strong>Rating:</strong>
+
+      <span [ngStyle]="{'color': getRatingColor()}">
+        {{ movie.rating | number:'1.1-1' }} / 10
+      </span>
+
+    </p>
+
+    <p class="mb-1">
+      <strong>Original Price:</strong>
+
+      <span [ngStyle]="{'color': getPriceColor()}">
+        {{ movie.ticketPrice | currency:'INR' }}
+      </span>
+
+    </p>
+
+    <p class="mb-1">
+      <strong>Discount:</strong>
+      {{ movie.discountPercentage | percent }}
+    </p>
+
+    <p class="mb-1">
+      <strong>Final Price:</strong>
+
+      <span class="text-success fw-bold">
+        {{ movie.ticketPrice | discountPrice:movie.discountPercentage | currency:'INR' }}
+      </span>
+
+    </p>
+
+    <!-- Description using slice pipe -->
+    <p class="text-secondary small">
+      {{ movie.description | slice:0:100 }}
+      <span *ngIf="movie.description.length > 100">...</span>
+    </p>
+
+    <!-- Available Seats -->
+    <p class="mb-1">
+      <strong>Available Seats:</strong>
+      {{ movie.availableSeats }}
+    </p>
+
+    <div class="progress mb-3" style="height: 10px;">
+      <div
+        class="progress-bar bg-success"
+        [style.width.%]="movie.availableSeats"
+        role="progressbar">
+      </div>
+    </div>
+
+    <!-- Show Timings -->
+    <label class="form-label fw-bold">
+      Available Show Timings:
+    </label>
+
+    <select class="form-select mb-3">
+
+      <option *ngFor="let time of showTimings">
+        {{ time }}
+      </option>
+
+    </select>
+
+    <!-- Booking condition -->
+    <div *ngIf="movie.availableSeats > 0 &&
+                movie.status === 'Now Showing';
+                else unavailable">
+
+      <button
+        class="btn btn-primary w-100"
+        (click)="bookMovie.emit(movie)">
+
+        Book Now
+
+      </button>
+
+    </div>
+
+    <ng-template #unavailable>
+
+      <div *ngIf="movie.availableSeats === 0"
+           class="alert alert-danger text-center p-2">
+
+        Sold Out
+
+      </div>
+
+      <div *ngIf="movie.status === 'Coming Soon'"
+           class="alert alert-warning text-center p-2">
+
+        Advance Booking Not Started
+
+      </div>
+
+    </ng-template>
+
+    <!-- Movie Details -->
+    <button
+      class="btn btn-outline-dark btn-sm w-100 mt-2"
+      (click)="selectMovie.emit(movie)">
+
+      View Movie Information
+
+    </button>
+
+  </div>
+</div>

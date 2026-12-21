@@ -1,0 +1,142 @@
+
+<div class="container movie-section py-4" id="movies">
+
+  <!-- Page Heading -->
+  <div class="text-center mb-4">
+
+    <h2 class="fw-bold">
+      <span class="text-primary">Movie</span> Ticket Booking
+    </h2>
+
+    <p class="text-secondary">
+      Explore movies and book your favourite tickets.
+    </p>
+
+  </div>
+
+  <!-- Filter Section -->
+  <div class="card shadow-sm p-3 mb-4">
+
+    <h5 class="mb-3">Filter Movies</h5>
+
+    <div class="row">
+
+      <!-- Language Filter -->
+      <div class="col-md-6 mb-3">
+
+        <label class="form-label fw-bold">
+          Select Language
+        </label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="selectedLanguage">
+
+          <option *ngFor="let language of languages"
+                  [value]="language">
+
+            {{ language }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- Status Filter -->
+      <div class="col-md-6 mb-3">
+
+        <label class="form-label fw-bold">
+          Select Movie Status
+        </label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="selectedStatus">
+
+          <option *ngFor="let status of statuses"
+                  [value]="status">
+
+            {{ status }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Movie Count -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h4>Available Movies</h4>
+
+    <span class="badge bg-primary fs-6">
+      {{ filteredMovies.length }} Movies
+    </span>
+
+  </div>
+
+  <!-- Movie Cards -->
+  <div class="row g-4">
+
+    <ng-container *ngIf="filteredMovies.length > 0; else noMovies">
+
+      <div class="col-lg-3 col-md-4 col-sm-6"
+           *ngFor="let movie of filteredMovies">
+
+        <app-movie-card
+          [movie]="movie"
+          (bookMovie)="bookTicket($event)"
+          (selectMovie)="selectedMovie = $event">
+        </app-movie-card>
+
+      </div>
+
+    </ng-container>
+
+    <!-- No Movies Found -->
+    <ng-template #noMovies>
+
+      <div class="col-12">
+
+        <div class="alert alert-warning text-center">
+
+          <h5>No Movies Found</h5>
+
+          <p class="mb-0">
+            Please select another language or status.
+          </p>
+
+        </div>
+
+      </div>
+
+    </ng-template>
+
+  </div>
+
+  <!-- Selected Movie JSON -->
+  <div class="card shadow-sm mt-5"
+       *ngIf="selectedMovie">
+
+    <div class="card-header bg-dark text-white">
+
+      <h5 class="mb-0">
+        Selected Movie Information (JSON)
+      </h5>
+
+    </div>
+
+    <div class="card-body">
+
+      <pre class="mb-0">{{ selectedMovie | json }}</pre>
+
+    </div>
+
+  </div>
+
+</div>
