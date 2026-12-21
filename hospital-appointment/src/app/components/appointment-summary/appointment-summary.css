@@ -1,0 +1,96 @@
+
+.summary-section {
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(18, 60, 58, 0.06);
+}
+
+.summary-heading {
+  margin-bottom: 25px;
+}
+
+.section-label {
+  color: #247c72;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.summary-heading h2 {
+  font-size: 27px;
+  margin-top: 10px;
+}
+
+.summary-heading p {
+  color: #687a75;
+}
+
+.summary-card {
+  height: 100%;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid transparent;
+}
+
+.summary-card p {
+  margin: 15px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.summary-card h2 {
+  font-size: 35px;
+  margin: 0;
+}
+
+.summary-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.total-card {
+  background-color: #e8f2ef;
+  border-color: #d3e6df;
+}
+
+.total-card .summary-icon {
+  background-color: #c9e2d8;
+  color: #247c72;
+}
+
+.confirmed-card {
+  background-color: #e8f5ec;
+  border-color: #d1ead8;
+}
+
+.confirmed-card .summary-icon {
+  background-color: #ccebd5;
+  color: #21834a;
+}
+
+.cancelled-card {
+  background-color: #fff0ec;
+  border-color: #f4d9d0;
+}
+
+.cancelled-card .summary-icon {
+  background-color: #f9d9cf;
+  color: #c44e38;
+}
+
+@media (max-width: 576px) {
+  .summary-section {
+    padding: 20px;
+  }
+
+  .summary-heading h2 {
+    font-size: 23px;
+  }
+}

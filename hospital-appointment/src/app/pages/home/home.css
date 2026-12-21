@@ -1,0 +1,158 @@
+
+.hero-section {
+  padding: 75px 0;
+  background-color: #f7f5ef;
+}
+
+.welcome-label,
+.section-label {
+  color: #247c72;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-title {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.2;
+  max-width: 550px;
+}
+
+.hero-description {
+  color: #687a75;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-top: 20px;
+}
+
+.book-btn {
+  background-color: #247c72;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 9px;
+  font-weight: 600;
+  border: none;
+  transition: 0.3s;
+}
+
+.book-btn:hover {
+  background-color: #123c3a;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.hero-note {
+  color: #247c72;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hospital-image-wrapper {
+  position: relative;
+  padding: 12px;
+  background-color: #dcefe8;
+  border-radius: 25px;
+}
+
+.hospital-image {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.caption-icon {
+  background: #dcefe8;
+  color: #247c72;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 20px;
+}
+
+.image-caption h6 {
+  margin: 0;
+}
+
+.image-caption p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #687a75;
+}
+
+.services-section {
+  padding: 65px 0;
+  background-color: #ffffff;
+}
+
+.section-heading h2 {
+  margin-top: 12px;
+  font-size: 32px;
+}
+
+.section-heading p {
+  color: #687a75;
+}
+
+.service-card {
+  height: 100%;
+  padding: 30px 25px;
+  background-color: #f7f5ef;
+  border-radius: 16px;
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(18,60,58,0.1);
+}
+
+.service-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #dcefe8;
+  color: #247c72;
+  border-radius: 13px;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.service-card p {
+  color: #687a75;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 45px 0;
+  }
+
+  .hospital-image {
+    height: 280px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+  }
+
+  .services-section {
+    padding: 45px 0;
+  }
+}
+

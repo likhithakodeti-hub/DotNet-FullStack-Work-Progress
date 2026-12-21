@@ -1,0 +1,47 @@
+
+.appointments-page {
+  background-color: #f7f5ef;
+  min-height: 100vh;
+}
+
+.appointments-hero {
+  background: linear-gradient(120deg, #123c3a, #247c72);
+  padding: 55px 0;
+  color: #ffffff;
+}
+
+.page-label {
+  color: #c9e2d8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.appointments-hero h1 {
+  color: #ffffff;
+  font-size: clamp(30px, 4vw, 42px);
+  margin-top: 12px;
+}
+
+.appointments-hero p {
+  color: #e0efea;
+  margin-top: 12px;
+  max-width: 600px;
+}
+
+.appointments-hero .btn {
+  border-radius: 9px;
+  padding: 11px 22px;
+  color: #123c3a;
+  font-weight: 600;
+}
+
+.appointments-hero .btn:hover {
+  background-color: #dcefe8;
+}
+
+@media (max-width: 576px) {
+  .appointments-hero {
+    padding: 40px 0;
+  }
+}

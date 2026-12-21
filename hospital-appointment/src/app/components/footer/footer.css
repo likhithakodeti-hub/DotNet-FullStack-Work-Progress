@@ -1,0 +1,45 @@
+
+.hospital-footer {
+  background-color: #123c3a;
+  color: #dcefe8;
+  padding: 45px 0 20px;
+  margin-top: 40px;
+}
+
+.hospital-footer h3 {
+  color: #ffffff;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.hospital-footer h5 {
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.hospital-footer p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+.hospital-footer a {
+  color: #dcefe8;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.hospital-footer a:hover {
+  color: #e6a477;
+}
+
+.hospital-footer hr {
+  border-color: #71918b;
+  margin-top: 30px;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 13px;
+  padding-top: 10px;
+}

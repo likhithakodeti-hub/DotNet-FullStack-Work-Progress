@@ -1,0 +1,70 @@
+
+.appointment-list-section {
+  background-color: #f7f5ef;
+  padding: 25px 0;
+}
+
+.list-heading {
+  margin-bottom: 30px;
+}
+
+.section-label {
+  color: #247c72;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.list-heading h2 {
+  margin-top: 10px;
+  font-size: 30px;
+}
+
+.list-heading p {
+  color: #687a75;
+  margin-top: 8px;
+}
+
+.appointment-list-section .form-label {
+  color: #263b38;
+  font-weight: 600;
+}
+
+.empty-state {
+  background-color: #ffffff;
+  padding: 55px 20px;
+  border-radius: 16px;
+  border: 1px dashed #b8d5c9;
+}
+
+.empty-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 18px;
+  border-radius: 15px;
+  background-color: #dcefe8;
+  color: #247c72;
+  font-size: 25px;
+}
+
+.empty-state h4 {
+  font-weight: 700;
+}
+
+.empty-state p {
+  color: #687a75;
+  margin-bottom: 0;
+}
+
+@media (max-width: 576px) {
+  .appointment-list-section {
+    padding: 15px 0;
+  }
+
+  .list-heading h2 {
+    font-size: 25px;
+  }
+}

@@ -1,0 +1,58 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --primary: #247c72;
+  --primary-dark: #123c3a;
+  --mint: #dcefe8;
+  --background: #f7f5ef;
+  --accent: #e6a477;
+  --text: #263b38;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Manrope', sans-serif;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.btn-success {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-success:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(18, 60, 58, 0.07);
+}
+
+.form-control,
+.form-select {
+  border-radius: 9px;
+  padding: 11px 13px;
+  border-color: #dce5df;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(36, 124, 114, 0.12);
+}

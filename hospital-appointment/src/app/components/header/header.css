@@ -1,0 +1,50 @@
+
+.hospital-navbar {
+  background-color: #123c3a;
+  padding: 17px 0;
+}
+
+.hospital-brand {
+  color: #ffffff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.hospital-brand:hover {
+  color: #dcefe8;
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-right: 8px;
+  border-radius: 12px;
+  background-color: #247c72;
+  color: white;
+}
+
+.hospital-navbar .nav-link {
+  color: #dcefe8;
+  font-weight: 600;
+  padding: 9px 17px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.hospital-navbar .nav-link:hover,
+.hospital-navbar .nav-link.active {
+  background-color: #247c72;
+  color: white;
+}
+
+.hospital-navbar .navbar-toggler {
+  border-color: #dcefe8;
+}
+
+.hospital-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}

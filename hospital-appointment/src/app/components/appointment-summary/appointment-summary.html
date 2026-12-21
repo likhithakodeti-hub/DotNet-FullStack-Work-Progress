@@ -1,0 +1,53 @@
+
+<div class="summary-section">
+
+  <div class="summary-heading">
+    <span class="section-label">OVERVIEW</span>
+    <h2>Appointment Summary</h2>
+    <p>A quick overview of all patient appointments.</p>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Total Appointments -->
+    <div class="col-md-4">
+      <div class="summary-card total-card">
+
+        <div class="summary-icon">▣</div>
+
+        <p>Total Appointments</p>
+
+        <h2>{{ totalAppointments }}</h2>
+
+      </div>
+    </div>
+
+    <!-- Confirmed Appointments -->
+    <div class="col-md-4">
+      <div class="summary-card confirmed-card">
+
+        <div class="summary-icon">✓</div>
+
+        <p>Confirmed Appointments</p>
+
+        <h2>{{ confirmedAppointments }}</h2>
+
+      </div>
+    </div>
+
+    <!-- Cancelled Appointments -->
+    <div class="col-md-4">
+      <div class="summary-card cancelled-card">
+
+        <div class="summary-icon">×</div>
+
+        <p>Cancelled Appointments</p>
+
+        <h2>{{ cancelledAppointments }}</h2>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

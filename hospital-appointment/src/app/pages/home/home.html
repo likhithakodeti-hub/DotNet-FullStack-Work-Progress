@@ -1,0 +1,154 @@
+
+<section class="hero-section">
+
+  <div class="container">
+
+    <div class="row align-items-center gy-5">
+
+      <div class="col-lg-6">
+
+        <span class="welcome-label">
+          WELCOME TO {{ hospitalName }}
+        </span>
+
+        <h1 class="hero-title mt-3">
+          {{ tagline }}
+        </h1>
+
+        <p class="hero-description">
+          {{ description }}
+        </p>
+
+        <button
+          class="btn book-btn mt-3"
+          (click)="bookAppointment()">
+
+          Book Appointment →
+
+        </button>
+
+        <div class="hero-note mt-4">
+          ✚ Caring for you, every step of the way.
+        </div>
+
+      </div>
+
+      <div class="col-lg-6">
+
+        <div class="hospital-image-wrapper">
+
+          <img
+            [src]="hospitalImageUrl"
+            alt="Modern hospital"
+            class="hospital-image">
+
+          <div class="image-caption">
+
+            <span class="caption-icon">✚</span>
+
+            <div>
+              <h6>Quality Healthcare</h6>
+              <p>Care you can trust</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="services-section">
+
+  <div class="container">
+
+    <div class="text-center section-heading">
+
+      <span class="section-label">
+        WHAT WE OFFER
+      </span>
+
+      <h2>Our Healthcare Services</h2>
+
+      <p>
+        Comprehensive care for your health and wellness.
+      </p>
+
+    </div>
+
+    <div class="row g-4 mt-3">
+
+      <div class="col-md-6 col-lg-4">
+
+        <div class="service-card">
+
+          <div class="service-icon">✚</div>
+
+          <h5>General Medicine</h5>
+
+          <p>
+            Complete medical care for common health
+            concerns and routine checkups.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+
+        <div class="service-card">
+
+          <div class="service-icon">♡</div>
+
+          <h5>Cardiology</h5>
+
+          <p>
+            Dedicated care for heart health and
+            cardiovascular conditions.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+
+        <div class="service-card">
+
+          <div class="service-icon">✿</div>
+
+          <h5>Dermatology</h5>
+
+          <p>
+            Professional care for skin, hair
+            and related concerns.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+
+      <button
+        class="btn book-btn"
+        (click)="bookAppointment()">
+
+        Schedule Your Visit →
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>

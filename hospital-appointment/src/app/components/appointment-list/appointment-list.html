@@ -1,0 +1,72 @@
+
+<div class="appointment-list-section">
+
+  <div class="list-heading">
+    <span class="section-label">PATIENT RECORDS</span>
+    <h2>Appointments</h2>
+    <p>View and manage scheduled patient appointments.</p>
+  </div>
+
+  <!-- Search and Filter -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+      <label class="form-label">Search Patient</label>
+
+      <input
+        type="text"
+        class="form-control"
+        name="searchName"
+        [(ngModel)]="searchName"
+        placeholder="Search by patient name...">
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Filter by Department</label>
+
+      <select
+        class="form-select"
+        name="selectedDepartment"
+        [(ngModel)]="selectedDepartment">
+
+        <option value="">All Departments</option>
+
+        <option *ngFor="let dept of departments"
+                [value]="dept">
+          {{ dept }}
+        </option>
+
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Appointment Cards -->
+  <div *ngIf="filteredAppointments.length > 0; else noAppointments">
+
+    <app-appointment-card
+      *ngFor="let appointment of filteredAppointments"
+      [appointment]="appointment"
+      (cancelAppointment)="onCancel($event)">
+    </app-appointment-card>
+
+  </div>
+
+  <!-- No Appointments Found -->
+  <ng-template #noAppointments>
+
+    <div class="empty-state text-center">
+
+      <div class="empty-icon">✚</div>
+
+      <h4>No Appointments Found</h4>
+
+      <p>
+        No appointments match your search or selected department.
+      </p>
+
+    </div>
+
+  </ng-template>
+
+</div>

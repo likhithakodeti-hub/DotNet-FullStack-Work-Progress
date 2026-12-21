@@ -1,0 +1,55 @@
+
+<div class="appointments-page">
+
+  <!-- Page Heading -->
+  <section class="appointments-hero">
+    <div class="container">
+
+      <span class="page-label">GREENCare HOSPITAL</span>
+
+      <h1>Manage Your Appointments</h1>
+
+      <p>
+        Book your consultation and keep track of your healthcare visits.
+      </p>
+
+      <button
+        class="btn btn-light mt-3"
+        (click)="focusBookingForm()">
+        Book a New Appointment ↓
+      </button>
+
+    </div>
+  </section>
+
+  <div class="container py-5">
+
+    <!-- Appointment Summary -->
+    <section class="mb-5">
+      <app-appointment-summary
+        [appointments]="appointments">
+      </app-appointment-summary>
+    </section>
+
+    <!-- Appointment Form -->
+    <section class="mb-5" id="booking-form">
+
+      <app-appointment-form
+        (appointmentAdded)="addAppointment($event)">
+      </app-appointment-form>
+
+    </section>
+
+    <!-- Appointment List -->
+    <section>
+
+      <app-appointment-list
+        [appointments]="appointments"
+        (cancelAppointment)="cancelAppointment($event)">
+      </app-appointment-list>
+
+    </section>
+
+  </div>
+
+</div>

@@ -1,0 +1,75 @@
+
+<div class="appointment-card">
+
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+
+    <div>
+      <h5 class="patient-name">{{ appointment.patientName }}</h5>
+      <p class="patient-email">{{ appointment.email }}</p>
+    </div>
+
+    <span class="badge"
+          [ngClass]="{
+            'bg-success': appointment.status === 'Confirmed',
+            'bg-danger': appointment.status === 'Cancelled'
+          }">
+      {{ appointment.status }}
+    </span>
+
+  </div>
+
+  <hr>
+
+  <div class="row g-3">
+
+    <div class="col-md-6">
+      <small>Phone Number</small>
+      <p>{{ appointment.phone }}</p>
+    </div>
+
+    <div class="col-md-6">
+      <small>Age / Gender</small>
+      <p>{{ appointment.age }} / {{ appointment.gender }}</p>
+    </div>
+
+    <div class="col-md-6">
+      <small>Department</small>
+      <p>{{ appointment.department }}</p>
+    </div>
+
+    <div class="col-md-6">
+      <small>Doctor</small>
+      <p>{{ appointment.doctorName }}</p>
+    </div>
+
+    <div class="col-md-6">
+      <small>Appointment Date</small>
+      <p>{{ appointment.appointmentDate }}</p>
+    </div>
+
+    <div class="col-md-6">
+      <small>Appointment Time</small>
+      <p>{{ appointment.appointmentTime }}</p>
+    </div>
+
+    <div class="col-12">
+      <small>Reason for Visit</small>
+      <p>{{ appointment.reason }}</p>
+    </div>
+
+  </div>
+
+  <div class="text-end mt-3">
+
+    <button
+      class="btn btn-outline-danger btn-sm"
+      [disabled]="appointment.status === 'Cancelled'"
+      (click)="onCancel()">
+
+      {{ appointment.status === 'Cancelled' ? 'Cancelled' : 'Cancel Appointment' }}
+
+    </button>
+
+  </div>
+
+</div>

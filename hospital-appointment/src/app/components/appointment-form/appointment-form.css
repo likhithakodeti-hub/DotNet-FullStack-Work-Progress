@@ -1,0 +1,59 @@
+
+.appointment-form-card {
+  background-color: #ffffff;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(18, 60, 58, 0.08);
+}
+
+.form-heading {
+  margin-bottom: 30px;
+}
+
+.form-label {
+  color: #247c72;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.form-heading h2 {
+  margin-top: 10px;
+  font-size: 28px;
+}
+
+.form-heading p {
+  color: #687a75;
+  margin-top: 8px;
+}
+
+.appointment-form-card label {
+  font-weight: 600;
+  color: #263b38;
+}
+
+.appointment-form-card .form-control,
+.appointment-form-card .form-select {
+  margin-top: 7px;
+}
+
+.appointment-form-card .form-check-label {
+  font-weight: 400;
+}
+
+.appointment-form-card .btn {
+  border-radius: 9px;
+  padding-top: 11px;
+  padding-bottom: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 576px) {
+  .appointment-form-card {
+    padding: 22px 17px;
+  }
+
+  .form-heading h2 {
+    font-size: 24px;
+  }
+}
