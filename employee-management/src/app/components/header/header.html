@@ -1,0 +1,50 @@
+
+<nav class="navbar navbar-dark bg-primary">
+  <div class="container">
+
+    <a class="navbar-brand" routerLink="/login">
+      Employee Management System
+    </a>
+
+    <div class="d-flex align-items-center gap-2"
+         *ngIf="auth.loginStatus()">
+
+      <!-- Admin Navigation -->
+      <ng-container *ngIf="auth.getUserRole() === 'ADMIN'">
+
+        <a routerLink="/admin/dashboard"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="btn btn-light">
+          Admin Dashboard
+        </a>
+
+        <a routerLink="/admin/employees"
+           routerLinkActive="active"
+           class="btn btn-light">
+          Employee List
+        </a>
+
+      </ng-container>
+
+      <!-- Employee Navigation -->
+      <ng-container *ngIf="auth.getUserRole() === 'EMPLOYEE'">
+
+        <a routerLink="/employee/dashboard"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="btn btn-light">
+          Employee Dashboard
+        </a>
+
+      </ng-container>
+
+      <!-- Logout -->
+      <button class="btn btn-light" (click)="logout()">
+        Logout
+      </button>
+
+    </div>
+
+  </div>
+</nav>
