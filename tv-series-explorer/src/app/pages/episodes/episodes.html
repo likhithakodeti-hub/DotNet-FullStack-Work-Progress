@@ -1,0 +1,136 @@
+
+<div class="container py-5">
+
+  <h2 class="fw-bold text-center mb-2">
+    TV Series Episodes
+  </h2>
+
+  <p class="text-muted text-center mb-4">
+    Explore episodes season by season.
+  </p>
+
+  <!-- Season Filter -->
+  <div class="row mb-4">
+
+    <div class="col-md-4 mx-auto">
+
+      <label class="form-label fw-bold">
+        Select Season
+      </label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedSeason"
+        (change)="filterBySeason()">
+
+        <option value="">All Seasons</option>
+
+        <option
+          *ngFor="let season of seasons"
+          [value]="season">
+
+          Season {{ season }}
+
+        </option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading"
+       class="text-center py-5">
+
+    <div class="spinner-border text-primary"></div>
+
+    <p class="mt-2">Loading episodes...</p>
+
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage"
+       class="alert alert-danger text-center">
+
+    {{ errorMessage }}
+
+  </div>
+
+  <!-- Episode Cards -->
+  <div *ngIf="!loading && !errorMessage">
+
+    <div *ngIf="filteredEpisodes.length > 0"
+         class="row g-4">
+
+      <div
+        class="col-12 col-md-6 col-lg-4"
+        *ngFor="let episode of filteredEpisodes">
+
+        <div class="card h-100 shadow-sm episode-card">
+
+          <img
+            [src]="episode.image?.medium || 'https://placehold.co/400x250?text=No+Image'"
+            [alt]="episode.name"
+            class="card-img-top episode-image">
+
+          <div class="card-body">
+
+            <h5 class="card-title fw-bold">
+              {{ episode.name }}
+            </h5>
+
+            <span class="badge bg-primary mb-3">
+              Season {{ episode.season }}
+            </span>
+
+            <span class="badge bg-secondary mb-3 ms-2">
+              Episode {{ episode.number ?? 'N/A' }}
+            </span>
+
+            <p>
+              <strong>Runtime:</strong>
+              {{ episode.runtime | runtimeFormat }}
+            </p>
+
+            <p>
+              <strong>Air Date:</strong>
+              {{ episode.airdate ? (episode.airdate | date:'mediumDate') : 'Not Available' }}
+            </p>
+
+            <p class="text-muted">
+              {{ episode.summary | shortDescription:150 }}
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- No Episodes -->
+    <div *ngIf="filteredEpisodes.length === 0"
+         class="alert alert-warning text-center">
+
+      No Episodes Found.
+
+    </div>
+
+  </div>
+
+  <!-- Back Button -->
+  <div class="text-center mt-4">
+
+    <a
+      [routerLink]="['/shows', showId]"
+      class="btn btn-outline-primary">
+
+      Back to Show Details
+
+    </a>
+
+  </div>
+
+</div>

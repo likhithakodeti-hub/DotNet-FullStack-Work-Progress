@@ -1,0 +1,204 @@
+
+<div class="container py-5">
+
+  <h2 class="text-center fw-bold mb-2">
+    Explore TV Shows
+  </h2>
+
+  <p class="text-center text-muted mb-4">
+    Discover and explore your favourite television series.
+  </p>
+
+  <!-- Search -->
+  <div class="row mb-4">
+
+    <div class="col-md-9 mx-auto">
+
+      <div class="input-group">
+
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search TV shows..."
+          [(ngModel)]="searchText"
+          (keyup.enter)="searchShows()">
+
+        <button
+          class="btn btn-primary"
+          (click)="searchShows()">
+          Search
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Filters -->
+  <div class="card shadow-sm p-3 mb-4">
+
+    <h5 class="mb-3">Filter Shows</h5>
+
+    <div class="row g-3">
+
+      <div class="col-md-3">
+
+        <label class="form-label">Language</label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="selectedLanguage"
+          (change)="applyFilters()">
+
+          
+
+          <option value="">All Languages</option>
+
+<option *ngFor="let language of languages"
+        [value]="language">
+  {{ language }}
+</option>
+
+        </select>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <label class="form-label">Genre</label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="selectedGenre"
+          (change)="applyFilters()">
+
+          <option value="">All Genres</option>
+
+          <option *ngFor="let genre of genres"
+                  [value]="genre">
+            {{ genre }}
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <label class="form-label">Rating</label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="selectedRating"
+          (change)="applyFilters()">
+
+          <option value="">All Ratings</option>
+          <option value="high">High (8 and above)</option>
+          <option value="medium">Medium (6 to below 8)</option>
+          <option value="low">Low (Below 6)</option>
+
+        </select>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <label class="form-label">Status</label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="selectedStatus"
+          (change)="applyFilters()">
+
+          <option value="">All Statuses</option>
+          <option *ngFor="let status of statuses"
+                  [value]="status">
+            {{ status }}
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <div class="text-end mt-3">
+
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        (click)="clearFilters()">
+        Clear Filters
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading"
+       class="text-center py-5">
+
+    <div class="spinner-border text-primary"
+         role="status">
+
+      <span class="visually-hidden">
+        Loading...
+      </span>
+
+    </div>
+
+    <p class="mt-2">Loading TV shows...</p>
+
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage && !loading"
+       class="alert alert-danger text-center">
+
+    {{ errorMessage }}
+
+    <button
+      class="btn btn-sm btn-outline-danger ms-2"
+      (click)="loadShows()">
+      Retry
+    </button>
+
+  </div>
+
+  <!-- Show Cards -->
+  <div *ngIf="!loading && !errorMessage">
+
+    <p class="text-muted">
+      Showing {{ filteredShows.length }} TV shows
+    </p>
+
+    <div *ngIf="filteredShows.length > 0"
+         class="row g-4">
+
+      <div
+        class="col-12 col-sm-6 col-lg-4 col-xl-3"
+        *ngFor="let show of filteredShows">
+
+        <app-show-card [show]="show">
+        </app-show-card>
+
+      </div>
+
+    </div>
+
+    <!-- No Shows Found -->
+    <div *ngIf="filteredShows.length === 0"
+         class="alert alert-warning text-center py-4">
+
+      <h5>No Shows Found</h5>
+
+      <p class="mb-0">
+        Try changing your search or filter options.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

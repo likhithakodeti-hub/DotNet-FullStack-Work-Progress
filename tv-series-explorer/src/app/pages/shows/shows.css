@@ -1,0 +1,20 @@
+
+.form-label {
+  font-weight: 600;
+}
+
+.card {
+  border: none;
+  border-radius: 10px;
+}
+
+.input-group .form-control {
+  min-height: 45px;
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}

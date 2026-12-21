@@ -1,0 +1,21 @@
+
+.episode-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.episode-card:hover {
+  transform: translateY(-4px);
+}
+
+.episode-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.episode-card .card-body {
+  padding: 20px;
+}

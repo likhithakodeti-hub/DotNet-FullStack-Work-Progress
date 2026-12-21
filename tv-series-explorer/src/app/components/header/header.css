@@ -1,0 +1,9 @@
+
+.navbar-brand {
+  letter-spacing: 0.5px;
+}
+
+.nav-link.active {
+  color: #ffffff !important;
+  font-weight: bold;
+}

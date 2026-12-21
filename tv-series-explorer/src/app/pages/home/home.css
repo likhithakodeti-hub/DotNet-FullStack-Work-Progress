@@ -1,0 +1,19 @@
+
+.home-section {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 15px;
+  background: linear-gradient(135deg, #e8efff, #ffffff);
+}
+
+.home-section h1 {
+  color: #172554;
+}
+
+.home-section .lead {
+  max-width: 750px;
+  margin-left: auto;
+  margin-right: auto;
+}

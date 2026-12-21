@@ -1,0 +1,16 @@
+
+.show-poster {
+  width: 100%;
+  max-width: 350px;
+  max-height: 500px;
+  object-fit: cover;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.card p {
+  margin-bottom: 14px;
+  line-height: 1.6;
+}

@@ -1,0 +1,64 @@
+
+<div class="card show-card h-100 shadow-sm">
+
+  <!-- Show Poster -->
+  @if (show.image) {
+  <img
+    [src]="show.image.medium"
+    [alt]="show.name"
+    class="card-img-top show-poster"
+    (error)="$any($event.target).src = 'https://placehold.co/400x600?text=Image+Not+Available'"
+  >
+} @else {
+  <div class="show-poster d-flex align-items-center justify-content-center">
+    <span class="text-muted">No Image Available</span>
+  </div>
+}
+
+  <!-- Show Information -->
+  <div class="card-body d-flex flex-column">
+
+    <h5 class="card-title fw-bold">
+      {{ show.name }}
+    </h5>
+
+    <p>
+      <strong>Language:</strong>
+      {{ show.language || 'Not Available' }}
+    </p>
+
+    <p>
+      <strong>Genres:</strong>
+      {{ show.genres | genreFormat }}
+    </p>
+
+    <p>
+      <strong>Rating:</strong>
+      {{ show.rating?.average ?? 'Not Rated' }}
+      <span class="badge bg-success ms-1">
+        {{ show.rating?.average | ratingStatus }}
+      </span>
+    </p>
+
+    <p>
+      <strong>Runtime:</strong>
+      {{ show.runtime | runtimeFormat }}
+    </p>
+
+    <p>
+      <strong>Status:</strong>
+      <span class="badge bg-primary">
+        {{ show.status | showStatus }}
+      </span>
+    </p>
+
+    <!-- View Details Button -->
+    <a
+      [routerLink]="['/shows', show.id]"
+      class="btn btn-primary w-100 mt-auto"
+    >
+      View Details
+    </a>
+
+  </div>
+</div>
