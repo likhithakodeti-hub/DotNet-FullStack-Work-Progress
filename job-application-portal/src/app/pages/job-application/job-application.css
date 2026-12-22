@@ -1,0 +1,153 @@
+
+.application-page {
+  background: #f7f5ff;
+  min-height: 100vh;
+  padding: 25px 0;
+}
+
+.application-page .container {
+  max-width: 1050px;
+}
+
+.application-page h1 {
+  color: #30205c;
+  font-size: 2.4rem;
+  font-weight: 750;
+}
+
+.application-page .page-description {
+  color: #77718b;
+  font-size: 1rem;
+}
+
+.form-section {
+  background: #ffffff;
+  border: 1px solid #ece7fa;
+  border-radius: 18px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 25px rgba(48, 32, 92, 0.04);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eeeaf7;
+}
+
+.section-number {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee8ff;
+  color: #6842b8;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.section-heading h3 {
+  color: #30205c;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.form-label {
+  color: #39324d;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+  min-height: 46px;
+  border: 1px solid #ded9eb;
+  border-radius: 9px;
+  padding: 10px 13px;
+  color: #30205c;
+  background-color: #ffffff;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #8965d5;
+  box-shadow: 0 0 0 3px rgba(137, 101, 213, 0.12);
+}
+
+textarea.form-control {
+  min-height: 110px;
+}
+
+.form-text {
+  color: #89839b;
+}
+
+.text-danger {
+  font-size: 0.82rem;
+  margin-top: 5px;
+}
+
+.skill-item {
+  background: #faf9ff;
+  border: 1px solid #eee9fa;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.skill-item h5 {
+  color: #493275;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: #6842b8;
+  border-color: #6842b8;
+}
+
+.btn-primary:hover {
+  background: #523195;
+  border-color: #523195;
+}
+
+.btn-outline-secondary {
+  border-color: #c9c3d8;
+  color: #554d68;
+}
+
+.btn-outline-secondary:hover {
+  background: #eeeaf7;
+  color: #30205c;
+}
+
+.form-check-input:checked {
+  background-color: #6842b8;
+  border-color: #6842b8;
+}
+
+.form-actions {
+  padding: 20px 0;
+}
+
+@media (max-width: 768px) {
+  .application-page {
+    padding: 30px 0;
+  }
+
+  .application-page h1 {
+    font-size: 1.8rem;
+  }
+
+  .form-section {
+    padding: 20px;
+  }
+
+  .section-heading h3 {
+    font-size: 1.1rem;
+  }
+}

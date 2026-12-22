@@ -1,0 +1,106 @@
+.applications-page {
+  min-height: 100vh;
+  background: #f7f5ff;
+}
+
+.applications-page .container {
+  max-width: 1250px;
+}
+
+.section-label {
+  color: #7954c7;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.applications-page h1 {
+  color: #30205c;
+  font-size: 2.3rem;
+}
+
+.filter-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #ece7fa;
+  box-shadow: 0 5px 20px rgba(48, 32, 92, 0.04);
+}
+
+.form-label {
+  color: #39324d;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 45px;
+  border: 1px solid #ded9eb;
+  border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #8965d5;
+  box-shadow: 0 0 0 3px rgba(137, 101, 213, 0.12);
+}
+
+.application-table {
+  background: #fff;
+  border-radius: 15px;
+  padding: 15px;
+  border: 1px solid #ece7fa;
+}
+
+.table thead th {
+  background: #eee8ff;
+  color: #493275;
+  white-space: nowrap;
+  padding: 15px;
+}
+
+.table tbody td {
+  padding: 15px;
+  color: #39324d;
+}
+
+.skill-badge {
+  display: inline-block;
+  background: #eee8ff;
+  color: #6842b8;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  margin: 3px;
+}
+
+.btn-primary {
+  background: #6842b8;
+  border-color: #6842b8;
+}
+
+.btn-primary:hover {
+  background: #523195;
+}
+
+.empty-state {
+  background: #fff;
+  border: 1px solid #ece7fa;
+  border-radius: 15px;
+  padding: 60px 20px;
+}
+
+.empty-state h4 {
+  color: #30205c;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .applications-page h1 {
+    font-size: 1.8rem;
+  }
+
+  .filter-card {
+    padding: 18px;
+  }
+}

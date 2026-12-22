@@ -1,0 +1,158 @@
+<div class="applications-page">
+
+  <div class="container py-5">
+
+    <!-- Page Heading -->
+    <div class="text-center mb-5">
+      <span class="section-label">APPLICATION MANAGEMENT</span>
+      <h1 class="fw-bold mt-2">Submitted Applications</h1>
+      <p class="text-muted">
+        Explore and manage submitted job applications.
+      </p>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="filter-card mb-4">
+
+      <div class="row g-3">
+
+        <div class="col-md-7">
+          <label class="form-label">Search Applicant</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search by applicant name..."
+            [(ngModel)]="searchText">
+        </div>
+
+        <div class="col-md-5">
+          <label class="form-label">Filter by Job Role</label>
+          <select
+            class="form-select"
+            [(ngModel)]="selectedRole">
+
+            <option value="">All Job Roles</option>
+            <option value="Frontend Developer">Frontend Developer</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="Full Stack Developer">Full Stack Developer</option>
+            <option value="Software Tester">Software Tester</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="UI/UX Designer">UI/UX Designer</option>
+
+          </select>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Application Count -->
+    <div class="mb-3">
+      <h5 class="fw-bold">
+        Applications ({{ filteredApplications.length }})
+      </h5>
+    </div>
+
+    <!-- Applications Table -->
+    <div class="table-responsive application-table"
+         *ngIf="filteredApplications.length > 0">
+
+      <table class="table table-hover align-middle">
+
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Applicant</th>
+            <th>Qualification</th>
+            <th>Job Role</th>
+            <th>Experience</th>
+            <th>Technical Skills</th>
+            <th>Expected Salary</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let application of filteredApplications; let i = index">
+
+            <td>{{ i + 1 }}</td>
+
+            <td>
+              <strong>
+                {{ application.personalInformation.fullName }}
+              </strong>
+              <small class="d-block text-muted">
+                {{ application.personalInformation.email }}
+              </small>
+            </td>
+
+            <td>
+              {{ application.educationalInformation.qualification }}
+            </td>
+
+            <td>{{ application.professionalInformation.jobRole }}</td>
+
+            <td>
+              {{ application.professionalInformation.experienceType }}
+            </td>
+
+            <td>
+              <span
+                class="skill-badge"
+                *ngFor="let skill of application.skills">
+                {{ skill.skillName }}
+              </span>
+            </td>
+
+            <td>
+              {{ application.professionalInformation.expectedSalary | currency:'INR':'symbol':'1.0-0' }}
+            </td>
+
+            <td>
+              <div class="d-flex gap-2">
+
+                <a
+                  class="btn btn-sm btn-primary"
+                  [routerLink]="['/applications', application.id]">
+                  View
+                </a>
+
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="deleteApplication(application.id)">
+                  Delete
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- No Applications Found -->
+    <div
+      class="empty-state text-center"
+      *ngIf="filteredApplications.length === 0">
+
+      <h4>No Applications Found</h4>
+
+      <p class="text-muted">
+        There are no applications matching your search.
+      </p>
+
+      <a routerLink="/apply" class="btn btn-primary">
+        Submit an Application
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
