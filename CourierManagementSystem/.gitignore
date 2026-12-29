@@ -1,14 +1,5 @@
-# .NET generated files
 bin/
 obj/
 .vs/
-
-# Node.js generated files
-node_modules/
-package-lock.json
-
-# IDE
-.vscode/
-
-# Environment files
-.env
+*.user
+*.suo
